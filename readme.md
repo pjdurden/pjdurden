@@ -213,7 +213,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 
 <a name="opensource"></a>
 
-## Open Source &nbsp;<sub>36 merged · 21 projects</sub>
+## Open Source &nbsp;<sub>39 merged · 22 projects</sub>
 
 | # | Project | Merged | # | Project | Merged |
 |---|---|---|---|---|---|
@@ -339,9 +339,13 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/x402-foundation/x402"><img src="https://github.com/x402-foundation.png?size=96" width="44" height="44" alt="x402"><br><b>x402</b></a><br>
 <img src="https://img.shields.io/github/stars/x402-foundation/x402?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>1 merged</sub>
+<sub>2 merged</sub>
 </td>
-<td align="center" width="25%"></td>
+<td align="center" width="25%">
+<a href="https://github.com/foundry-rs/foundry"><img src="https://github.com/foundry-rs.png?size=96" width="44" height="44" alt="Foundry"><br><b>Foundry</b></a><br>
+<img src="https://img.shields.io/github/stars/foundry-rs/foundry?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
+<sub>2 merged</sub>
+</td>
 <td align="center" width="25%"></td>
 <td align="center" width="25%"></td>
 </tr>
@@ -491,6 +495,16 @@ The **open lakehouse format** for multimodal AI data. After a metadata-only colu
 <summary><b>x402</b> &nbsp;<code>x402-foundation/x402</code></summary>
 
 The open **payments protocol built on HTTP 402** - the Python MCP payment wrappers match an incoming payment against the server's `accepts` list with `find_matching_requirements()` and verify and settle against the matched requirement, but the sync and async helpers that build the settlement-failure receipt, `_create_settlement_failed_result_sync` and `_create_settlement_failed_result_async`, still wrote `config.accepts[0].network` whenever there was no facilitator `SettleResponse` to report: a settlement exception or a metering failure. So a payment that matched the second entry on `eip155:1` and then failed settlement came back in `x402/payment-response` as a failure on `eip155:84532`, and a client reading the receipt saw the wrong chain. Both helpers now take a keyword-only `network` argument and every call site without a settle response passes `payment_requirements.network`, which is what the FastMCP wrapper already did; the first-entry fallback stays for callers that pass nothing, with sync and async regression tests that fail settlement on a non-first entry ([#4261](https://github.com/x402-foundation/x402/pull/4261)).
+
+
+Also a docs fix: the Slack link in `SECURITY.md` now points at the `slack.x402.org` redirect instead of an invite that had expired ([#4389](https://github.com/x402-foundation/x402/pull/4389)).
+
+</details>
+
+<details>
+<summary><b>Foundry</b> &nbsp;<code>foundry-rs/foundry</code></summary>
+
+Two merged contributions to the **Rust toolkit for Ethereum development** (forge, cast, anvil). `forge lint` silently ran almost no lints when a test or script file was named on the command line, so it exited 0 with no output; it now warns about that path ([#18538](https://github.com/foundry-rs/foundry/pull/18538)). And an anvil regression test asserts that Monad transfer receipts report the gas actually charged, the full gas limit, since Monad pays no refunds ([#18608](https://github.com/foundry-rs/foundry/pull/18608)).
 
 </details>
 
