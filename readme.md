@@ -213,7 +213,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 
 <a name="opensource"></a>
 
-## Open Source &nbsp;<sub>39 merged · 22 projects</sub>
+## Open Source &nbsp;<sub>42 merged · 24 projects</sub>
 
 | # | Project | Merged | # | Project | Merged |
 |---|---|---|---|---|---|
@@ -346,8 +346,16 @@ are on [prajj.com](https://prajj.com/#oss).*
 <img src="https://img.shields.io/github/stars/foundry-rs/foundry?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
 <sub>2 merged</sub>
 </td>
-<td align="center" width="25%"></td>
-<td align="center" width="25%"></td>
+<td align="center" width="25%">
+<a href="https://github.com/stader-labs/stader-terra-kyv"><img src="https://github.com/stader-labs.png?size=96" width="44" height="44" alt="Stader"><br><b>Stader</b></a><br>
+<img src="https://img.shields.io/github/stars/stader-labs/stader-terra-kyv?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
+<sub>2 merged</sub>
+</td>
+<td align="center" width="25%">
+<a href="https://github.com/etherfi-protocol/cash-v3"><img src="https://github.com/etherfi-protocol.png?size=96" width="44" height="44" alt="ether.fi"><br><b>ether.fi</b></a><br>
+<img src="https://img.shields.io/github/stars/etherfi-protocol/cash-v3?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
+<sub>1 merged</sub>
+</td>
 </tr>
 </table>
 
@@ -505,6 +513,20 @@ Also a docs fix: the Slack link in `SECURITY.md` now points at the `slack.x402.o
 <summary><b>Foundry</b> &nbsp;<code>foundry-rs/foundry</code></summary>
 
 Two merged contributions to the **Rust toolkit for Ethereum development** (forge, cast, anvil). `forge lint` silently ran almost no lints when a test or script file was named on the command line, so it exited 0 with no output; it now warns about that path ([#18538](https://github.com/foundry-rs/foundry/pull/18538)). And an anvil regression test asserts that Monad transfer receipts report the gas actually charged, the full gas limit, since Monad pays no refunds ([#18608](https://github.com/foundry-rs/foundry/pull/18608)).
+
+</details>
+
+<details>
+<summary><b>Stader</b> &nbsp;<code>stader-labs/stader-terra-kyv</code></summary>
+
+Merged contributions to **Stader's Terra KYV** (know-your-validator) monitoring tool: added a self-delegated amount field to the validator metrics, computed per validator and recorded with the metrics, with tests for the metric functions ([#5](https://github.com/stader-labs/stader-terra-kyv/pull/5)); and fixed issues around the slashing pointer ([#6](https://github.com/stader-labs/stader-terra-kyv/pull/6)).
+
+</details>
+
+<details>
+<summary><b>ether.fi</b> &nbsp;<code>etherfi-protocol/cash-v3</code></summary>
+
+Merged contribution to **ether.fi's** `cash-v3`: removed a duplicate Audits section from the README ([#148](https://github.com/etherfi-protocol/cash-v3/pull/148)).
 
 </details>
 
