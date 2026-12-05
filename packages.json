@@ -1,32 +1,32 @@
 {
-  "updated": "2026-12-04T14:53:42.996Z",
-  "total": 13325,
-  "npm": 4775,
-  "pypi": 8550,
+  "updated": "2026-12-05T15:40:03.689Z",
+  "total": 13571,
+  "npm": 4777,
+  "pypi": 8794,
   "packages": {
     "cmd-risk": {
       "npm": 769,
-      "pypi": 755
+      "pypi": 763
     },
     "cassette-fn": {
-      "npm": 621,
-      "pypi": 1400
+      "npm": 622,
+      "pypi": 1500
     },
     "apply-edit-block": {
       "npm": 415,
-      "pypi": 851
+      "pypi": 863
     },
     "ctx-compact": {
       "npm": 392,
-      "pypi": 769
+      "pypi": 776
     },
     "prompt-cache-fit": {
       "npm": 401,
-      "pypi": 716
+      "pypi": 731
     },
     "jevkit": {
-      "npm": 2177,
-      "pypi": 4059
+      "npm": 2178,
+      "pypi": 4161
     }
   }
 }
