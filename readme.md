@@ -213,7 +213,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 
 <a name="opensource"></a>
 
-## Open Source &nbsp;<sub>42 merged · 24 projects</sub>
+## Open Source &nbsp;<sub>45 merged · 25 projects</sub>
 
 | # | Project | Merged | # | Project | Merged |
 |---|---|---|---|---|---|
@@ -339,7 +339,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/x402-foundation/x402"><img src="https://github.com/x402-foundation.png?size=96" width="44" height="44" alt="x402"><br><b>x402</b></a><br>
 <img src="https://img.shields.io/github/stars/x402-foundation/x402?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>2 merged</sub>
+<sub>3 merged</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/foundry-rs/foundry"><img src="https://github.com/foundry-rs.png?size=96" width="44" height="44" alt="Foundry"><br><b>Foundry</b></a><br>
@@ -356,6 +356,16 @@ are on [prajj.com](https://prajj.com/#oss).*
 <img src="https://img.shields.io/github/stars/etherfi-protocol/cash-v3?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
 <sub>1 merged</sub>
 </td>
+</tr>
+<tr>
+<td align="center" width="25%">
+<a href="https://github.com/ZeusLN/zeus"><img src="https://github.com/ZeusLN.png?size=96" width="44" height="44" alt="ZEUS"><br><b>ZEUS</b></a><br>
+<img src="https://img.shields.io/github/stars/ZeusLN/zeus?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
+<sub>2 merged</sub>
+</td>
+<td align="center" width="25%"></td>
+<td align="center" width="25%"></td>
+<td align="center" width="25%"></td>
 </tr>
 </table>
 
@@ -507,6 +517,8 @@ The open **payments protocol built on HTTP 402** - the Python MCP payment wrappe
 
 Also a docs fix: the Slack link in `SECURITY.md` now points at the `slack.x402.org` redirect instead of an invite that had expired ([#4389](https://github.com/x402-foundation/x402/pull/4389)).
 
+And a batch-settlement fix: in the EVM scheme a voucher the server has accepted but not yet submitted reserves nothing on-chain, so once a payer's timed withdrawal finalized the later claim reverted with `ClaimExceedsBalance` and the provider went unpaid. The TypeScript `BatchSettlementChannelManager` could skip exactly those channels through its idle window or a custom selector; channels with a pending withdrawal and unclaimed charges are now always claimed ([#4211](https://github.com/x402-foundation/x402/pull/4211)).
+
 </details>
 
 <details>
@@ -527,6 +539,13 @@ Merged contributions to **Stader's Terra KYV** (know-your-validator) monitoring 
 <summary><b>ether.fi</b> &nbsp;<code>etherfi-protocol/cash-v3</code></summary>
 
 Merged contribution to **ether.fi's** `cash-v3`: removed a duplicate Audits section from the README ([#148](https://github.com/etherfi-protocol/cash-v3/pull/148)).
+
+</details>
+
+<details>
+<summary><b>ZEUS</b> &nbsp;<code>ZeusLN/zeus</code></summary>
+
+Merged contributions to the **mobile Bitcoin and Lightning wallet**: the LSPS1 and LSPS7 order screens copied the store's `get_order` reply only once, from an untracked 3 s timer that outlived the screen, so a later reply was never shown; a MobX reaction filtered by `order_id` now applies each reply when it arrives and is disposed on unmount ([#5911](https://github.com/ZeusLN/zeus/pull/5911)); and the Nostr Wallet Connect invoice notification no longer shows raw LNURL metadata or zap-request JSON when a `make_invoice` request carries a `description_hash` ([#5971](https://github.com/ZeusLN/zeus/pull/5971)).
 
 </details>
 
