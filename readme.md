@@ -43,11 +43,11 @@
 
 **What's New**
 
+<sub>DEC 2026</sub> &nbsp; The empty POS custom tip kept at its 21% sats default in [ZEUS #5878](https://github.com/ZeusLN/zeus/pull/5878)
+
 <sub>NOV 2026</sub> &nbsp; The matched network reported in settlement-failure receipts in [x402 #4261](https://github.com/x402-foundation/x402/pull/4261)
 
 <sub>NOV 2026</sub> &nbsp; Unquantized MTP experts kept unquantized under AutoGPTQ in [vLLM #49539](https://github.com/vllm-project/vllm/pull/49539)
-
-<sub>NOV 2026</sub> &nbsp; An HA applied-sequence gauge synced with recovered standby state in [Mooncake #4402](https://github.com/kvcache-ai/Mooncake/pull/4402)
 
 
 <sub>PREPRINT</sub> &nbsp; [Cache-aware request planning for black-box LLM APIs](https://doi.org/10.5281/zenodo.21386594)
@@ -213,7 +213,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 
 <a name="opensource"></a>
 
-## Open Source &nbsp;<sub>45 merged · 25 projects</sub>
+## Open Source &nbsp;<sub>46 merged · 25 projects</sub>
 
 | # | Project | Merged | # | Project | Merged |
 |---|---|---|---|---|---|
@@ -361,7 +361,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/ZeusLN/zeus"><img src="https://github.com/ZeusLN.png?size=96" width="44" height="44" alt="ZEUS"><br><b>ZEUS</b></a><br>
 <img src="https://img.shields.io/github/stars/ZeusLN/zeus?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>2 merged</sub>
+<sub>3 merged</sub>
 </td>
 <td align="center" width="25%"></td>
 <td align="center" width="25%"></td>
@@ -546,6 +546,8 @@ Merged contribution to **ether.fi's** `cash-v3`: removed a duplicate Audits sect
 <summary><b>ZEUS</b> &nbsp;<code>ZeusLN/zeus</code></summary>
 
 Merged contributions to the **mobile Bitcoin and Lightning wallet**: the LSPS1 and LSPS7 order screens copied the store's `get_order` reply only once, from an untracked 3 s timer that outlived the screen, so a later reply was never shown; a MobX reaction filtered by `order_id` now applies each reply when it arrives and is disposed on unmount ([#5911](https://github.com/ZeusLN/zeus/pull/5911)); and the Nostr Wallet Connect invoice notification no longer shows raw LNURL metadata or zap-request JSON when a `make_invoice` request carries a `description_hash` ([#5971](https://github.com/ZeusLN/zeus/pull/5971)).
+
+And an empty POS custom tip fix: with a custom tip set to an amount and the field left empty, the default 21% tip was computed in sats and then converted as if it had been typed in the selected units, so in fiat 2,100 sats were read as $2,100 and in BTC as 2,100 BTC, on the totals and the printed receipt alike. The default now comes straight from a new `calculateCustomTipSats()` helper in `utils/PosUtils.ts`, which converts only typed amounts, and the placeholder shows the default in the selected units ([#5878](https://github.com/ZeusLN/zeus/pull/5878)).
 
 </details>
 
