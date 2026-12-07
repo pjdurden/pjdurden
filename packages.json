@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-06T15:41:57.764Z",
-  "total": 13596,
-  "npm": 4786,
-  "pypi": 8810,
+  "updated": "2026-12-07T19:39:54.485Z",
+  "total": 13602,
+  "npm": 4787,
+  "pypi": 8815,
   "packages": {
     "cmd-risk": {
       "npm": 770,
-      "pypi": 764
+      "pypi": 769
     },
     "cassette-fn": {
-      "npm": 623,
+      "npm": 624,
       "pypi": 1500
     },
     "apply-edit-block": {
