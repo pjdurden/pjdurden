@@ -43,11 +43,11 @@
 
 **What's New**
 
-<sub>DEC 2026</sub> &nbsp; The empty POS custom tip kept at its 21% sats default in [ZEUS #5878](https://github.com/ZeusLN/zeus/pull/5878)
+<sub>DEC 2026</sub> &nbsp; A deferred release no longer recounted in Store-RS eviction in [Mooncake #6389](https://github.com/kvcache-ai/Mooncake/pull/6389)
 
-<sub>NOV 2026</sub> &nbsp; The matched network reported in settlement-failure receipts in [x402 #4261](https://github.com/x402-foundation/x402/pull/4261)
+<sub>DEC 2026</sub> &nbsp; PQMail listed under Tools in [awesome-nostr #836](https://github.com/aljazceru/awesome-nostr/pull/836)
 
-<sub>NOV 2026</sub> &nbsp; Unquantized MTP experts kept unquantized under AutoGPTQ in [vLLM #49539](https://github.com/vllm-project/vllm/pull/49539)
+<sub>DEC 2026</sub> &nbsp; Swipe-back disabled on the Cashu lightning send screen in [ZEUS #6036](https://github.com/ZeusLN/zeus/pull/6036)
 
 
 <sub>PREPRINT</sub> &nbsp; [Cache-aware request planning for black-box LLM APIs](https://doi.org/10.5281/zenodo.21386594)
@@ -213,12 +213,12 @@ are on [prajj.com](https://prajj.com/#oss).*
 
 <a name="opensource"></a>
 
-## Open Source &nbsp;<sub>46 merged · 25 projects</sub>
+## Open Source &nbsp;<sub>51 merged · 27 projects</sub>
 
 | # | Project | Merged | # | Project | Merged |
 |---|---|---|---|---|---|
 | 1 | [vLLM](https://github.com/vllm-project/vllm) | 2 | 5 | [Ray](https://github.com/ray-project/ray) | 2 |
-| 2 | [Mooncake](https://github.com/kvcache-ai/Mooncake) | 8 | 6 | [Optimism](https://github.com/ethereum-optimism/optimism) | 1 |
+| 2 | [Mooncake](https://github.com/kvcache-ai/Mooncake) | 9 | 6 | [Optimism](https://github.com/ethereum-optimism/optimism) | 1 |
 | 3 | [candle](https://github.com/huggingface/candle) | 2 | 7 | [revm](https://github.com/bluealloy/revm) | 1 |
 | 4 | [SGLang](https://github.com/sgl-project/sglang) | 1 | 8 | [Meilisearch](https://github.com/meilisearch/meilisearch) | 1 |
 
@@ -266,7 +266,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/kvcache-ai/Mooncake"><img src="https://github.com/kvcache-ai.png?size=96" width="44" height="44" alt="Mooncake"><br><b>Mooncake</b></a><br>
 <img src="https://img.shields.io/github/stars/kvcache-ai/Mooncake?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>8 merged</sub>
+<sub>9 merged</sub>
 </td>
 </tr>
 <tr>
@@ -361,11 +361,18 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/ZeusLN/zeus"><img src="https://github.com/ZeusLN.png?size=96" width="44" height="44" alt="ZEUS"><br><b>ZEUS</b></a><br>
 <img src="https://img.shields.io/github/stars/ZeusLN/zeus?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>3 merged</sub>
+<sub>5 merged</sub>
 </td>
-<td align="center" width="25%"></td>
-<td align="center" width="25%"></td>
-<td align="center" width="25%"></td>
+<td align="center" width="25%">
+<a href="https://github.com/aljazceru/awesome-nostr"><img src="https://github.com/aljazceru.png?size=96" width="44" height="44" alt="awesome-nostr"><br><b>awesome-nostr</b></a><br>
+<img src="https://img.shields.io/github/stars/aljazceru/awesome-nostr?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
+<sub>1 merged</sub>
+</td>
+<td align="center" width="25%">
+<a href="https://github.com/vAPI-Network/vapi-network"><img src="https://github.com/vAPI-Network.png?size=96" width="44" height="44" alt="vAPI"><br><b>vAPI</b></a><br>
+<img src="https://img.shields.io/github/stars/vAPI-Network/vapi-network?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
+<sub>1 merged</sub>
+</td>
 </tr>
 </table>
 
@@ -421,7 +428,7 @@ The **OP Stack** monorepo powering Ethereum L2s (Base, OP Mainnet) - fixed an `o
 <details>
 <summary><b>Mooncake</b> &nbsp;<code>kvcache-ai/Mooncake</code></summary>
 
-The **KV-cache store & transfer engine** behind Kimi, used as a disaggregated KV backend by vLLM and SGLang - `mooncake_master` bound its RPC and HTTP servers to the numeric wildcard `0.0.0.0`, which the acceptors resolved through `getaddrinfo()`, so environments that answer `EAI_NONAME` for numeric literals killed startup with *bad address: 0.0.0.0*; fixed by pinning the dependency to a revision that parses numeric IP literals directly ([#2919](https://github.com/kvcache-ai/Mooncake/pull/2919)), and fixed an SSD-offload duplicate-key storm under concurrency: when two offload flows shared a KV prefix block, the bucket backend's intentional single-writer-per-key `OBJECT_ALREADY_EXISTS` rejection was treated as fatal by `FileStorage::OffloadObjects`, aborting the whole offload and leaving the decode node with `INVALID_KEY` floods; made duplicate-key rejection a recoverable per-bucket condition ([#2967](https://github.com/kvcache-ai/Mooncake/pull/2967)). The third fix stopped an RDMA endpoint rebuild storm: when a QP reported an `mlx5` local completion fault the slice was handed to the other bonded RNIC, which had no endpoint for that peer NIC and so ran a full handshake with fresh QP numbers, then handed it straight back when the fault recurred - two RNICs ping-ponging the same slices at worker-loop speed, with neither brake applying, since the local-failure branch deliberately never marked the rail failed and the context-health counter is cleared by any concurrent healthy completion; the failing local-to-peer rail is now charged an error in the existing rail monitor, so the threshold the remote-failure path already uses pauses that path after five faults and auto-recovers it ([#3387](https://github.com/kvcache-ai/Mooncake/pull/3387)). The fourth stopped a metadata stall: `ClearStaleHandles` walked an entire shard while holding its write lock, and a mass client expiry marks handles stale table-wide, so the sweep blocked every RPC on the shard until it moved on; it now picks matching keys under the read lock and cleans only those in bounded write-lock batches, so the exclusive hold is capped by batch size instead of shard size ([#3593](https://github.com/kvcache-ai/Mooncake/pull/3593)). The fifth fixed an over-reported prefix match in the conductor: `PrefixCacheTable::Query` turned matched blocks into tokens as if every block were full, but the SGLang hash chain deliberately ends in a partial block, so a 40-token prompt with `block_size = 16` came back as a 48-token match, past the end of the prompt; a router trusting that length skipped recomputing KV slots written by a different request, which surfaced as off-topic generation. The match is now clamped to the queried token count, leaving the vLLM full-block chain bit-for-bit unchanged ([#4164](https://github.com/kvcache-ai/Mooncake/pull/4164)). The sixth stopped a host crash: when `RealClient` setup failed, `client_` stayed null, and the eight batch entry points LMCache uses for bulk KV I/O (`batch_get_buffer`, `batch_put_from` and the rest) ran their metrics observer unconditionally, dereferencing the null client and taking down the vLLM process. The observer is now gated on a live client, so callers get the per-key errors the internal path already produced ([#4633](https://github.com/kvcache-ai/Mooncake/pull/4633)). The seventh moved an Ascend HCCS failure to where it belongs: NPU device memory is shared with peers through IPC handles exported on 2 MiB pages, but `AscendDirectTransport` accepted any base address at registration, so a torch_npu allocator sub-block 512 bytes off alignment registered fine and then broke the whole channel at connect time. Remote-accessible device memory that is not 2 MiB-aligned is now rejected at registration with `ERR_INVALID_ARGUMENT` and a log line naming the address and required alignment, before any state is created ([#4903](https://github.com/kvcache-ai/Mooncake/pull/4903)). The eighth kept an HA metric honest across recovery: the `ha_oplog_applied_sequence_id` gauge was only written in `OpLogApplier::ApplyOpLogEntry()`, so when a hot standby installed a recovered baseline (batch OpLog snapshot bootstrap, warm start from local state, a preserved promotion cursor on restart, or a runtime re-bootstrap) and no entries followed, the gauge kept its initial or stale value while `GetSyncStatus().applied_seq_id` reported the real position. `HotStandbyService` now sets the gauge at the four sites where a baseline becomes the live standby state, and deliberately not in `OpLogApplier::Recover()`, which the snapshot provider also calls on temporary candidate appliers while the old state is still serving ([#4402](https://github.com/kvcache-ai/Mooncake/pull/4402)).
+The **KV-cache store & transfer engine** behind Kimi, used as a disaggregated KV backend by vLLM and SGLang - `mooncake_master` bound its RPC and HTTP servers to the numeric wildcard `0.0.0.0`, which the acceptors resolved through `getaddrinfo()`, so environments that answer `EAI_NONAME` for numeric literals killed startup with *bad address: 0.0.0.0*; fixed by pinning the dependency to a revision that parses numeric IP literals directly ([#2919](https://github.com/kvcache-ai/Mooncake/pull/2919)), and fixed an SSD-offload duplicate-key storm under concurrency: when two offload flows shared a KV prefix block, the bucket backend's intentional single-writer-per-key `OBJECT_ALREADY_EXISTS` rejection was treated as fatal by `FileStorage::OffloadObjects`, aborting the whole offload and leaving the decode node with `INVALID_KEY` floods; made duplicate-key rejection a recoverable per-bucket condition ([#2967](https://github.com/kvcache-ai/Mooncake/pull/2967)). The third fix stopped an RDMA endpoint rebuild storm: when a QP reported an `mlx5` local completion fault the slice was handed to the other bonded RNIC, which had no endpoint for that peer NIC and so ran a full handshake with fresh QP numbers, then handed it straight back when the fault recurred - two RNICs ping-ponging the same slices at worker-loop speed, with neither brake applying, since the local-failure branch deliberately never marked the rail failed and the context-health counter is cleared by any concurrent healthy completion; the failing local-to-peer rail is now charged an error in the existing rail monitor, so the threshold the remote-failure path already uses pauses that path after five faults and auto-recovers it ([#3387](https://github.com/kvcache-ai/Mooncake/pull/3387)). The fourth stopped a metadata stall: `ClearStaleHandles` walked an entire shard while holding its write lock, and a mass client expiry marks handles stale table-wide, so the sweep blocked every RPC on the shard until it moved on; it now picks matching keys under the read lock and cleans only those in bounded write-lock batches, so the exclusive hold is capped by batch size instead of shard size ([#3593](https://github.com/kvcache-ai/Mooncake/pull/3593)). The fifth fixed an over-reported prefix match in the conductor: `PrefixCacheTable::Query` turned matched blocks into tokens as if every block were full, but the SGLang hash chain deliberately ends in a partial block, so a 40-token prompt with `block_size = 16` came back as a 48-token match, past the end of the prompt; a router trusting that length skipped recomputing KV slots written by a different request, which surfaced as off-topic generation. The match is now clamped to the queried token count, leaving the vLLM full-block chain bit-for-bit unchanged ([#4164](https://github.com/kvcache-ai/Mooncake/pull/4164)). The sixth stopped a host crash: when `RealClient` setup failed, `client_` stayed null, and the eight batch entry points LMCache uses for bulk KV I/O (`batch_get_buffer`, `batch_put_from` and the rest) ran their metrics observer unconditionally, dereferencing the null client and taking down the vLLM process. The observer is now gated on a live client, so callers get the per-key errors the internal path already produced ([#4633](https://github.com/kvcache-ai/Mooncake/pull/4633)). The seventh moved an Ascend HCCS failure to where it belongs: NPU device memory is shared with peers through IPC handles exported on 2 MiB pages, but `AscendDirectTransport` accepted any base address at registration, so a torch_npu allocator sub-block 512 bytes off alignment registered fine and then broke the whole channel at connect time. Remote-accessible device memory that is not 2 MiB-aligned is now rejected at registration with `ERR_INVALID_ARGUMENT` and a log line naming the address and required alignment, before any state is created ([#4903](https://github.com/kvcache-ai/Mooncake/pull/4903)). The eighth kept an HA metric honest across recovery: the `ha_oplog_applied_sequence_id` gauge was only written in `OpLogApplier::ApplyOpLogEntry()`, so when a hot standby installed a recovered baseline (batch OpLog snapshot bootstrap, warm start from local state, a preserved promotion cursor on restart, or a runtime re-bootstrap) and no entries followed, the gauge kept its initial or stale value while `GetSyncStatus().applied_seq_id` reported the real position. `HotStandbyService` now sets the gauge at the four sites where a baseline becomes the live standby state, and deliberately not in `OpLogApplier::Recover()`, which the snapshot provider also calls on temporary candidate appliers while the old state is still serving ([#4402](https://github.com/kvcache-ai/Mooncake/pull/4402)). The ninth stopped a double count in Store-RS eviction: an allocation that a background offload had pinned was counted a second time on a later reconcile pass, so `debug_evict_all` reported `evicted = 3` for two keys; the duplicate `commit_eviction` now skips the second release and reports no progress, while the normal cleanup still runs ([#6389](https://github.com/kvcache-ai/Mooncake/pull/6389)).
 
 </details>
 
@@ -548,6 +555,22 @@ Merged contribution to **ether.fi's** `cash-v3`: removed a duplicate Audits sect
 Merged contributions to the **mobile Bitcoin and Lightning wallet**: the LSPS1 and LSPS7 order screens copied the store's `get_order` reply only once, from an untracked 3 s timer that outlived the screen, so a later reply was never shown; a MobX reaction filtered by `order_id` now applies each reply when it arrives and is disposed on unmount ([#5911](https://github.com/ZeusLN/zeus/pull/5911)); and the Nostr Wallet Connect invoice notification no longer shows raw LNURL metadata or zap-request JSON when a `make_invoice` request carries a `description_hash` ([#5971](https://github.com/ZeusLN/zeus/pull/5971)).
 
 And an empty POS custom tip fix: with a custom tip set to an amount and the field left empty, the default 21% tip was computed in sats and then converted as if it had been typed in the selected units, so in fiat 2,100 sats were read as $2,100 and in BTC as 2,100 BTC, on the totals and the printed receipt alike. The default now comes straight from a new `calculateCustomTipSats()` helper in `utils/PosUtils.ts`, which converts only typed amounts, and the placeholder shows the default in the selected units ([#5878](https://github.com/ZeusLN/zeus/pull/5878)).
+
+And two Cashu send-screen fixes: `CashuSendingLightning` had no `gestureEnabled: false`, unlike its sibling sending screens, so the iOS swipe-back gesture returned to the payment request screen, which quoted the same invoice again while the first melt could still settle; the screen now disables the gesture ([#6036](https://github.com/ZeusLN/zeus/pull/6036)). And a melt left in flight, where the mint reports Pending or the quote check times out, was shown as a failure with a Try again button; when the in-flight payment matches the invoice on the screen, it now shows the same pending state as `SendingLightning`, and hardware back goes to Wallet instead of the pay screen ([#5977](https://github.com/ZeusLN/zeus/pull/5977)).
+
+</details>
+
+<details>
+<summary><b>awesome-nostr</b> &nbsp;<code>aljazceru/awesome-nostr</code></summary>
+
+Merged contribution to the **curated Nostr resource list**: added the PQMail entry to the Tools section. PQMail is encrypted mail that runs entirely on Nostr: each address has an inbox, key records and ciphertext travel as events on public relays, and there is no mail server or account. It ships as a CLI and a server, with post-quantum encryption and signatures ([#836](https://github.com/aljazceru/awesome-nostr/pull/836)).
+
+</details>
+
+<details>
+<summary><b>vAPI</b> &nbsp;<code>vAPI-Network/vapi-network</code></summary>
+
+Merged contribution to the **Router CLI**: `vapi router chat --max-tokens 50` exited 0 and printed nothing against a reasoning model, because the model spent its whole output budget on hidden reasoning and the Router returned `finish_reason: "length"` with empty `content`. The response schema never read that field, so the empty answer came with no explanation. Core now returns it as `ChatResult.finishReason`; on `length` the CLI prints whatever text arrived and a stderr notice that the token limit was reached, and `finishReason` is added to the `--json` output and the `router.chat` result. The exit code stays 0 ([#176](https://github.com/vAPI-Network/vapi-network/pull/176)).
 
 </details>
 
