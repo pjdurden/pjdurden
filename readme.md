@@ -43,11 +43,11 @@
 
 **What's New**
 
-<sub>DEC 2026</sub> &nbsp; A deferred release no longer recounted in Store-RS eviction in [Mooncake #6389](https://github.com/kvcache-ai/Mooncake/pull/6389)
+<sub>DEC 2026</sub> &nbsp; Recovery seed words re-masked when the app is backgrounded in [ZEUS #6133](https://github.com/ZeusLN/zeus/pull/6133)
 
-<sub>DEC 2026</sub> &nbsp; PQMail listed under Tools in [awesome-nostr #836](https://github.com/aljazceru/awesome-nostr/pull/836)
+<sub>DEC 2026</sub> &nbsp; Wallet session kept locked after a failed settings read in [ZEUS #6138](https://github.com/ZeusLN/zeus/pull/6138)
 
-<sub>DEC 2026</sub> &nbsp; Swipe-back disabled on the Cashu lightning send screen in [ZEUS #6036](https://github.com/ZeusLN/zeus/pull/6036)
+<sub>DEC 2026</sub> &nbsp; Facilitator gas shortfall reported as its own settle reason in [x402 #4605](https://github.com/x402-foundation/x402/pull/4605)
 
 
 <sub>PREPRINT</sub> &nbsp; [Cache-aware request planning for black-box LLM APIs](https://doi.org/10.5281/zenodo.21386594)
@@ -213,7 +213,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 
 <a name="opensource"></a>
 
-## Open Source &nbsp;<sub>51 merged · 27 projects</sub>
+## Open Source &nbsp;<sub>54 merged · 27 projects</sub>
 
 | # | Project | Merged | # | Project | Merged |
 |---|---|---|---|---|---|
@@ -339,7 +339,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/x402-foundation/x402"><img src="https://github.com/x402-foundation.png?size=96" width="44" height="44" alt="x402"><br><b>x402</b></a><br>
 <img src="https://img.shields.io/github/stars/x402-foundation/x402?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>3 merged</sub>
+<sub>4 merged</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/foundry-rs/foundry"><img src="https://github.com/foundry-rs.png?size=96" width="44" height="44" alt="Foundry"><br><b>Foundry</b></a><br>
@@ -361,7 +361,7 @@ are on [prajj.com](https://prajj.com/#oss).*
 <td align="center" width="25%">
 <a href="https://github.com/ZeusLN/zeus"><img src="https://github.com/ZeusLN.png?size=96" width="44" height="44" alt="ZEUS"><br><b>ZEUS</b></a><br>
 <img src="https://img.shields.io/github/stars/ZeusLN/zeus?style=flat-square&label=%E2%98%85&labelColor=44403c&color=78716c&cacheSeconds=21600" alt="stars"><br>
-<sub>5 merged</sub>
+<sub>7 merged</sub>
 </td>
 <td align="center" width="25%">
 <a href="https://github.com/aljazceru/awesome-nostr"><img src="https://github.com/aljazceru.png?size=96" width="44" height="44" alt="awesome-nostr"><br><b>awesome-nostr</b></a><br>
@@ -526,6 +526,8 @@ Also a docs fix: the Slack link in `SECURITY.md` now points at the `slack.x402.o
 
 And a batch-settlement fix: in the EVM scheme a voucher the server has accepted but not yet submitted reserves nothing on-chain, so once a payer's timed withdrawal finalized the later claim reverted with `ClaimExceedsBalance` and the provider went unpaid. The TypeScript `BatchSettlementChannelManager` could skip exactly those channels through its idle window or a custom selector; channels with a pending withdrawal and unclaimed charges are now always claimed ([#4211](https://github.com/x402-foundation/x402/pull/4211)).
 
+And a settle-reason fix in the TypeScript `@x402/evm` package: when the facilitator's own native balance could not pay for gas, the node's `insufficient funds for gas` rejection was returned as the payer's `invalid_exact_evm_insufficient_balance`. `parseEip3009TransferError` now maps that explicit message to `invalid_exact_evm_facilitator_insufficient_balance`, checked before the payer pattern, and leaves ambiguous messages such as `gas required exceeds allowance (N)` on their previous classification ([#4605](https://github.com/x402-foundation/x402/pull/4605)).
+
 </details>
 
 <details>
@@ -557,6 +559,8 @@ Merged contributions to the **mobile Bitcoin and Lightning wallet**: the LSPS1 a
 And an empty POS custom tip fix: with a custom tip set to an amount and the field left empty, the default 21% tip was computed in sats and then converted as if it had been typed in the selected units, so in fiat 2,100 sats were read as $2,100 and in BTC as 2,100 BTC, on the totals and the printed receipt alike. The default now comes straight from a new `calculateCustomTipSats()` helper in `utils/PosUtils.ts`, which converts only typed amounts, and the placeholder shows the default in the selected units ([#5878](https://github.com/ZeusLN/zeus/pull/5878)).
 
 And two Cashu send-screen fixes: `CashuSendingLightning` had no `gestureEnabled: false`, unlike its sibling sending screens, so the iOS swipe-back gesture returned to the payment request screen, which quoted the same invoice again while the first melt could still settle; the screen now disables the gesture ([#6036](https://github.com/ZeusLN/zeus/pull/6036)). And a melt left in flight, where the mint reports Pending or the quote check times out, was shown as a failure with a Try again button; when the in-flight payment matches the invoice on the screen, it now shows the same pending state as `SendingLightning`, and hardware back goes to Wallet instead of the pay screen ([#5977](https://github.com/ZeusLN/zeus/pull/5977)).
+
+And two lock and seed-screen fixes: when the settings blob could not be read at launch, the in-memory defaults, which carry no PIN, were used to start the session, so a later successful read restored the PIN while `loggedIn` stayed `true`, and choosing a wallet from Menu > Wallets skipped the Lockscreen until the next background lock or restart. `getSettingsAndNavigate` now treats a failed read as settings unknown and starts neither the session, POS nor a wallet until a read succeeds ([#6138](https://github.com/ZeusLN/zeus/pull/6138)). And the recovery seed screen did not re-mask revealed words when the app was backgrounded, so the full seed stayed in the iOS app switcher snapshot; `SeedRecovery` now re-masks them on `inactive` and `background` ([#6133](https://github.com/ZeusLN/zeus/pull/6133)).
 
 </details>
 
