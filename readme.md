@@ -158,7 +158,7 @@ Joined as an intern during the final years of my degree at Delhi College of Engi
 
 <a name="research"></a>
 
-## Research &nbsp;<sub>3 preprints</sub>
+## Research &nbsp;<sub>11 preprints</sub>
 
 *Preprints, each with a DOI and public code.*
 
@@ -187,6 +187,24 @@ Joined as an intern during the final years of my degree at Delhi College of Engi
 
 </details>
 
+<!-- unproven-papers:start -->
+<details>
+<summary><b>Conditional results, checked in Lean (8)</b>&nbsp; <sub><code>updated nightly</code></sub></summary>
+
+Each one proves that a result follows if a named open problem is true. The main implication is checked in Lean 4; the open problem itself is not proved. Produced by an automated AI pipeline, not peer reviewed. [pjdurden/unproven-results](https://github.com/pjdurden/unproven-results)
+
+- Fuglede's conjecture in dimensions 1 and 2 implies infinite packings by translates. *Assumes: Fuglede conjecture in dimensions 1 and 2.* [DOI 10.5281/zenodo.25513384](https://doi.org/10.5281/zenodo.25513384) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-28/056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean)
+- Dvali's Species Hypothesis Forces Near-Degenerate Mass Twins for 99 Percent of Species. *Assumes: 10^32 particle species weaken gravity.* [DOI 10.5281/zenodo.25471718](https://doi.org/10.5281/zenodo.25471718) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-12-15/071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean)
+- A One-Dimensional Real Closed-Universe Hilbert Space Freezes Every Divisible-Time Evolution of Prepared States. *Assumes: A closed universe has only one quantum state.* [DOI 10.5281/zenodo.25472119](https://doi.org/10.5281/zenodo.25472119) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-12-15/022-no-clock-in-a-closed-universe-every-divisible-time-evolution.lean)
+- If Metallic Hydrogen Is a Superconducting Superfluid, a Flux-Tuned Rotating Ring Has an Exact, Universal Rotation Period. *Assumes: Metallic hydrogen is a superconducting superfluid.* [DOI 10.5281/zenodo.25439590](https://doi.org/10.5281/zenodo.25439590) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-12-15/091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.lean)
+- Short-Distance Dimensional Reduction Implies Finite Massless One-Loop Proper-Time Integrals in a Window of Critical Dimensions and a Spectral-Dimension Sum Rule. *Assumes: Spacetime becomes two-dimensional at short distance.* [DOI 10.5281/zenodo.25439357](https://doi.org/10.5281/zenodo.25439357) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-12-16/016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.lean)
+- Under MOND, a Galaxy with the Baryons of N Equal Galaxies Shows About 1/√N of Their Combined Apparent Dark Matter. *Assumes: Gravity changes at low acceleration.* [DOI 10.5281/zenodo.25438888](https://doi.org/10.5281/zenodo.25438888) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-12-16/078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.lean)
+- The Degree-57 Moore Graph and Ramsey Numbers of the Four-Cycle Versus Large Stars. *Assumes: The degree-57 Moore graph exists.* [DOI 10.5281/zenodo.25430097](https://doi.org/10.5281/zenodo.25430097) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-12-16/064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.lean)
+- Frankl's Conjecture Implies a Constant Bound on Average First-Hit Cost in Union-Closed Families. *Assumes: Union-closed sets conjecture.* [DOI 10.5281/zenodo.25428374](https://doi.org/10.5281/zenodo.25428374) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-25/058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.lean)
+
+</details>
+
+<!-- unproven-papers:end -->
 <img src="assets/swiss/rule.svg" width="100%" alt="">
 
 <a name="packages"></a>
