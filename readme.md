@@ -158,7 +158,7 @@ Joined as an intern during the final years of my degree at Delhi College of Engi
 
 <a name="research"></a>
 
-## Research &nbsp;<sub>12 preprints</sub>
+## Research &nbsp;<sub>13 preprints</sub>
 
 *Preprints, each with a DOI and public code.*
 
@@ -189,10 +189,11 @@ Joined as an intern during the final years of my degree at Delhi College of Engi
 
 <!-- unproven-papers:start -->
 <details>
-<summary><b>Conditional results, checked in Lean (9)</b>&nbsp; <sub><code>updated nightly</code></sub></summary>
+<summary><b>Conditional results, checked in Lean (10)</b>&nbsp; <sub><code>updated nightly</code></sub></summary>
 
 Each one proves that a result follows if a named open problem is true. The main implication is checked in Lean 4; the open problem itself is not proved. Produced by an automated AI pipeline, not peer reviewed. [pjdurden/unproven-results](https://github.com/pjdurden/unproven-results)
 
+- Odd Coverings Give an 𝔽₂[X] Polynomial Whose Shifts All Have an Odd Cyclotomic Factor. *Assumes: An odd covering system exists.* [DOI 10.5281/zenodo.25513810](https://doi.org/10.5281/zenodo.25513810) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-26/025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.lean)
 - If the Andrews–Curtis Conjecture Fails, Some Counterexample Admits No Partial Elimination of Generators. *Assumes: Andrews-Curtis conjecture fails.* [DOI 10.5281/zenodo.25542671](https://doi.org/10.5281/zenodo.25542671) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-12-15/034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.lean)
 - Fuglede's conjecture in dimensions 1 and 2 implies infinite packings by translates. *Assumes: Fuglede conjecture in dimensions 1 and 2.* [DOI 10.5281/zenodo.25513384](https://doi.org/10.5281/zenodo.25513384) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-28/056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean)
 - Dvali's Species Hypothesis Forces Near-Degenerate Mass Twins for 99 Percent of Species. *Assumes: 10^32 particle species weaken gravity.* [DOI 10.5281/zenodo.25471718](https://doi.org/10.5281/zenodo.25471718) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-12-15/071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean)
