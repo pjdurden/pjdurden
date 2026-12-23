@@ -158,7 +158,7 @@ Joined as an intern during the final years of my degree at Delhi College of Engi
 
 <a name="research"></a>
 
-## Research &nbsp;<sub>13 preprints</sub>
+## Research &nbsp;<sub>16 preprints</sub>
 
 *Preprints, each with a DOI and public code.*
 
@@ -189,10 +189,13 @@ Joined as an intern during the final years of my degree at Delhi College of Engi
 
 <!-- unproven-papers:start -->
 <details>
-<summary><b>Conditional results, checked in Lean (10)</b>&nbsp; <sub><code>updated nightly</code></sub></summary>
+<summary><b>Conditional results, checked in Lean (13)</b>&nbsp; <sub><code>updated nightly</code></sub></summary>
 
 Each one proves that a result follows if a named open problem is true. The main implication is checked in Lean 4; the open problem itself is not proved. Produced by an automated AI pipeline, not peer reviewed. [pjdurden/unproven-results](https://github.com/pjdurden/unproven-results)
 
+- A Dense Rational-Distance Set Implies Locally Dense Rational-Distance Sets with Arbitrarily Small p-adic Distances. *Assumes: A dense rational-distance set exists.* [DOI 10.5281/zenodo.25553387](https://doi.org/10.5281/zenodo.25553387) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-25/019-from-a-dense-rational-distance-set-to-rational-distance-sets.lean)
+- A Topological Form of Palis's Finitude Conjecture Implies That Densely Many Systems Have Finitely Many Terminal Energies. *Assumes: Palis global finitude conjecture.* [DOI 10.5281/zenodo.25552969](https://doi.org/10.5281/zenodo.25552969) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-25/100-densely-many-systems-have-one-finite-colouring-that-determin.lean)
+- A One-Electron Universe Has at Most Two Asymptotic Particle Legs, and Two Legs Force a Finite History of Fixed Parity. *Assumes: One-electron universe.* [DOI 10.5281/zenodo.25552424](https://doi.org/10.5281/zenodo.25552424) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/physics/daily/2026-11-25/030-a-one-electron-universe-has-at-most-two-asymptotic-particle.lean)
 - Odd Coverings Give an 𝔽₂[X] Polynomial Whose Shifts All Have an Odd Cyclotomic Factor. *Assumes: An odd covering system exists.* [DOI 10.5281/zenodo.25513810](https://doi.org/10.5281/zenodo.25513810) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-26/025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.lean)
 - If the Andrews–Curtis Conjecture Fails, Some Counterexample Admits No Partial Elimination of Generators. *Assumes: Andrews-Curtis conjecture fails.* [DOI 10.5281/zenodo.25542671](https://doi.org/10.5281/zenodo.25542671) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-12-15/034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.lean)
 - Fuglede's conjecture in dimensions 1 and 2 implies infinite packings by translates. *Assumes: Fuglede conjecture in dimensions 1 and 2.* [DOI 10.5281/zenodo.25513384](https://doi.org/10.5281/zenodo.25513384) · [Lean proof](https://github.com/pjdurden/unproven-results/blob/main/math/daily/2026-11-28/056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean)
